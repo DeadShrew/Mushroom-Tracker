@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Genus List</title>
+</head>
+<body>
+<h1>Genus List</h1>
+
+<ul>
+    <li th:each="g : ${genusList}" th:text="${g.genusName}"></li>
+</ul>
+
+<h2>Add New Genus</h2>
+<form th:action="@{/genus}" th:object="${newGenus}" method="post">
+    <input type="text" th:field="*{genusName}" placeholder="Genus Name"/>
+    <button type="submit">Add</button>
+</form>
+
+</body>
+</html>
