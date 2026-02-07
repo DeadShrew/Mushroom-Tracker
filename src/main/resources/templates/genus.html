@@ -7,7 +7,16 @@
 <h1>Genus List</h1>
 
 <ul>
-    <li th:each="g : ${genusList}" th:text="${g.genusName}"></li>
+    <li th:each="g : ${genusList}">
+        <span th:text="${g.genusName}">Genus</span>
+        <ul>
+            <li 
+                th:each="s : ${speciesList}"
+                th:if="${s.genus?.id == g?.id}" 
+                th:text="${s.speciesName}">Species
+            </li>
+        </ul>
+    </li>
 </ul>
 
 <h2>Add New Genus</h2>

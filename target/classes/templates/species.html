@@ -19,6 +19,12 @@
 <form th:action="@{/species}" th:object="${newSpecies}" method="post">
     <input type="text" th:field="*{speciesName}" placeholder="Species Name"/>
     <input type="text" th:field="*{commonName}" placeholder="Common Name"/>
+    <select name="genus" required>
+        <option value="" disabled selected>Select Genus</option>
+        <option th:each="g : ${genera}" 
+                th:value="${g.id}" 
+                th:text="${g.genusName}"></option>
+    </select>
     <button type="submit">Add</button>
 </form>
 
